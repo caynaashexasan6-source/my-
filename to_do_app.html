@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Designer Workflow</title>
+    <style>
+        :root {
+            --primary: #2b2b2b;
+            --accent: #f39c12;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #333;
+            --muted: #6c757d;
+            --border: #e9ecef;
+            --danger: #dc3545;
+            --success: #28a745;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body { background-color: var(--bg); color: var(--text); padding: 40px 20px; display: flex; justify-content: center; }
+
+        .app-container {
+            background: var(--card);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header { background: var(--primary); color: white; padding: 20px; text-align: center; }
+
+        .form-section { padding: 20px; border-bottom: 1px solid var(--border); background: #fff; }
+
+        .task-form { display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px; align-items: end; }
+
+        .input-group { display: flex; flex-direction: column; gap: 5px; }
+
+        label { font-size: 0.8rem; font-weight: bold; color: var(--muted); }
+
+        input { padding: 10px; border: 1px solid var(--border); border-radius: 6px; outline: none; }
+
+        input:focus { border-color: var(--accent); }
+
+        button { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+
+        .btn-add { background: var(--accent); color: white; }
+        .btn-update { background: var(--success); color: white; display: none; }
+        
+        table { width: 100%; border-collapse: collapse; }
+
+        th { background: var(--bg); padding: 12px; text-align: left; font-size: 0.9rem; color: var(--muted); border-bottom: 2px solid var(--border); }
+
+        td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+
+        .time-cell { font-size: 0.75rem; color: var(--muted); }
+
+        .actions { display: flex; gap: 5px; }
+
+        .btn-edit { background: #eee; color: var(--text); padding: 5px 10px; font-size: 0.8rem; }
+        .btn-delete { background: var(--danger); color: white; padding: 5px 10px; font-size: 0.8rem; }
+
+        .btn-edit:hover { background: #ddd; }
+        .btn-delete:hover { background: #c82333; }
+
+        .empty-msg { text-align: center; padding: 40px; color: var(--muted); font-style: italic; }
+    </style>
+</head>
+<body>
+
+<main class="app-container">
+    <header>
+        <h1>Workflow Manager</h1>
+        <p id="currentDate"></p>
+    </header>
+
+    <section class="form-section">
+        <form id="taskForm" class="task-form">
+            <input type="hidden" id="editIndex">
+            <div class="input-group">
+                <label>Activity</label>
+                <input type="text" id="activityInput" placeholder="Task name..." required>
+            </div>
+            <div class="input-group">
+                <label>Quantity</label>
+                <input type="number" id="quantityInput" placeholder="Qty" min="1" required>
+            </div>
+            <button type="submit" id="submitBtn" class="btn-add">Add</button>
+            <button type="button" id="updateBtn" class="btn-update" onclick="finalizeUpdate()">Update</button>
+        </form>
+    </section>
+
+    <section>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date/Time</th>
+                    <th>Activity</th>
+                    <th>Qty</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-msg">List is empty.</div>
+    </section>
+</main>
+
+<script>
+    const taskForm = document.getElementById('taskForm');
+    const activityInput = document.getElementById('activityInput');
+    const quantityInput = document.getElementById('quantityInput');
+    const tableBody = document.getElementById('tableBody');
+    const emptyState = document.getElementById('emptyState');
+    const submitBtn = document.getElementById('submitBtn');
+    const updateBtn = document.getElementById('updateBtn');
+    const editIndex = document.getElementById('editIndex');
+
+    // Show Today's Date in Header
+    document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+    let tasks = JSON.parse(localStorage.getItem('designerWorkflowV2')) || [];
+
+    function renderTable() {
+        tableBody.innerHTML = '';
+        if (tasks.length === 0) {
+            emptyState.style.display = 'block';
+        } else {
+            emptyState.style.display = 'none';
+            tasks.forEach((task, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="time-cell">${task.timestamp}</td>
+                    <td><strong>${task.activity}</strong></td>
+                    <td>${task.quantity}</td>
+                    <td class="actions">
+                        <button class="btn-edit" onclick="startEdit(${index})">Edit</button>
+                        <button class="btn-delete" onclick="deleteTask(${index})">Remove</button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+    }
+
+    taskForm.onsubmit = (e) => {
+        e.preventDefault();
+        const now = new Date();
+        const timestamp = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        tasks.push({
+            activity: activityInput.value,
+            quantity: quantityInput.value,
+            timestamp: timestamp
+        });
+
+        saveAndRefresh();
+        taskForm.reset();
+    };
+
+    window.deleteTask = (index) => {
+        if(confirm("Are you sure you want to remove this task?")) {
+            tasks.splice(index, 1);
+            saveAndRefresh();
+        }
+    };
+
+    window.startEdit = (index) => {
+        activityInput.value = tasks[index].activity;
+        quantityInput.value = tasks[index].quantity;
+        editIndex.value = index;
+
+        submitBtn.style.display = 'none';
+        updateBtn.style.display = 'block';
+        activityInput.focus();
+    };
+
+    window.finalizeUpdate = () => {
+        const index = editIndex.value;
+        tasks[index].activity = activityInput.value;
+        tasks[index].quantity = quantityInput.value;
+        
+        submitBtn.style.display = 'block';
+        updateBtn.style.display = 'none';
+        
+        saveAndRefresh();
+        taskForm.reset();
+    };
+
+    function saveAndRefresh() {
+        localStorage.setItem('designerWorkflowV2', JSON.stringify(tasks));
+        renderTable();
+    }
+
+    renderTable();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Freelance Graphic Designer Portfolio.">
+    <title>Aynaashe Hassan | Graphic Designer Portfolio</title>
+    
+    <style>
+        /* Basic Setup (Reset & Variables) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #2b2b2b;
+            --accent-color: #f39c12;
+            --bg-light: #f9f9f9;
+            --text-dark: #333;
+            --text-light: #fff;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: var(--text-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 35px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #aaa;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: var(--transition);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 8%;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .portfolio h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+        .card-info {
+            padding: 25px;
+        }
+
+        .card-info h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .card-info p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 8%;
+            background-color: var(--text-light);
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .about-content p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 8%;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background-color: #1a1a1a;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            nav ul li {
+                margin: 0 15px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AYNAASHE.</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Works</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome, I am <span>Aynaashe Hassan</span></h1>
+            <h2>Freelance Graphic Designer</h2>
+            <p>I transform your ideas into stunning visual designs that are modern, engaging, and elevate your brand's message.</p>
+            <a href="#portfolio" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2>Latest Projects</h2>
+        <p class="section-desc">Here are some of the professional projects I have recently completed.</p>
+        
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-img">
+                    <img src="pic1.jpg" alt="Logo Design"> </div>
+                <div class="card-info">
+                    <h3>Logo Design</h3>
+                    <p>Creative brand identities designed for modern startups.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="pic2.jpg" alt="Brand Identity">
+                </div>
+                <div class="card-info">
+                    <h3>Brand Identity</h3>
+                    <p>Complete visual systems including stationary and color palettes.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="pic3.jpg" alt="Social Media Kit">
+                </div>
+                <div class="card-info">
+                    <h3>Social Media Kit</h3>
+                    <p>High-impact graphics for Instagram, Facebook, and LinkedIn.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">
+                    <img src="pic4.jpg" alt="Print & Packaging">
+                </div>
+                <div class="card-info">
+                    <h3>Print & Packaging</h3>
+                    <p>Premium packaging and print materials for physical products.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <p>I am a professional Graphic Designer working as a freelancer. I believe that design is not just about making things look good, but about solving problems through visuals and colors. I use industry-standard tools like Adobe Illustrator, Photoshop, and InDesign to deliver high-quality results.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Let's Work Together!</h2>
+        <p>Ready to elevate your brand's visual identity? Contact me now.</p>
+        <h3>Send Me an Email</h3>
+         <h4 >Aynaashe@gmail.com</h4>
+          <h3>Phone number</h3>
+           <h4 >+252 637936713</h4>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Aynaashe Hassan. All rights reserved. Graphic Design Portfolio.</p>
+    </footer>
+
+</body>
+</html>
